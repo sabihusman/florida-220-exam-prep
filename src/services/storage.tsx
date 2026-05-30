@@ -60,6 +60,7 @@ interface AppActions {
       Pick<AnswerAttempt, "missedReason" | "missedReasonNote" | "personalReviewNote" | "needsFollowUpReview">
     >
   ) => void;
+  resetAnalytics: () => void;
   importQuestions: (raw: string) => ImportReport;
   importProgress: (raw: string) => ImportReport;
   exportQuestionBank: () => string;
@@ -511,6 +512,25 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           Object.assign(record, updates);
           record.reviewedAt = new Date().toISOString();
           record.updatedAt = record.reviewedAt;
+          return next;
+        });
+      },
+      resetAnalytics() {
+        setState((current) => {
+          const next = cloneState(current);
+          next.attempts = [];
+          next.answerHistory = [];
+          for (const id of Object.keys(next.userQuestionStates)) {
+            const s = next.userQuestionStates[id];
+            s.exposureCount = 0;
+            s.mockExposureCount = 0;
+            s.practiceExposureCount = 0;
+            s.correctCount = 0;
+            s.missedCount = 0;
+            s.lastSeenAt = null;
+            s.lastMockExamNumber = null;
+            s.lastPositionInMock = null;
+          }
           return next;
         });
       },

@@ -6,7 +6,7 @@ import type { AnswerChoiceKey, ConfidenceRating } from "../types";
 import { formatDuration } from "../utils/format";
 import { QuestionReview } from "../components/QuestionReview";
 import { PageHeader } from "../components/Layout";
-import { Button, Card, Chip, EmptyState, TextArea } from "../components/ui";
+import { Button, Card, Chip, Dialog, EmptyState, TextArea } from "../components/ui";
 
 const choiceKeys: AnswerChoiceKey[] = ["A", "B", "C", "D"];
 
@@ -16,6 +16,7 @@ export function ActiveExam({ attemptId, navigate }: { attemptId: string; navigat
   const questionMap = useMemo(() => getQuestionMap(state.questions), [state.questions]);
   const [now, setNow] = useState(Date.now());
   const [enteredAt, setEnteredAt] = useState(Date.now());
+  const [showSubmitConfirm, setShowSubmitConfirm] = useState(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
@@ -81,10 +82,22 @@ export function ActiveExam({ attemptId, navigate }: { attemptId: string; navigat
   };
 
   const finish = () => {
+    setShowSubmitConfirm(false);
     markElapsed();
     actions.completeAttempt(attempt.id);
     navigate(`results/${attempt.id}`);
   };
+
+  const handleSubmitClick = () => {
+    if (attempt.mode === "mock") {
+      setShowSubmitConfirm(true);
+    } else {
+      finish();
+    }
+  };
+
+  const scoredCount = attempt.questions.filter((q) => q.isScored).length;
+  const unansweredCount = attempt.questions.filter((q) => q.selectedAnswer === null).length;
 
   return (
     <>
@@ -105,7 +118,7 @@ export function ActiveExam({ attemptId, navigate }: { attemptId: string; navigat
                 {formatDuration(timeLeft)}
               </div>
             ) : null}
-            <Button variant="secondary" onClick={finish}>
+            <Button variant="secondary" onClick={handleSubmitClick}>
               Submit
             </Button>
           </div>
@@ -125,6 +138,9 @@ export function ActiveExam({ attemptId, navigate }: { attemptId: string; navigat
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="text-sm font-semibold text-slate-500 dark:text-slate-400">
                 Question {attempt.currentIndex + 1} of {attempt.questions.length}
+                {attempt.mode === "mock" ? (
+                  <span className="font-normal"> · {scoredCount} scored</span>
+                ) : null}
               </div>
               <div className="text-sm text-slate-500 dark:text-slate-400">
                 {answeredCount} answered / {flaggedCount} flagged
@@ -230,13 +246,41 @@ export function ActiveExam({ attemptId, navigate }: { attemptId: string; navigat
             <div className="text-sm font-bold text-slate-950 dark:text-white">Attempt status</div>
             <div className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
               <div>Answered: {answeredCount}</div>
-              <div>Unanswered: {attempt.questions.length - answeredCount}</div>
+              <div>Unanswered: {unansweredCount}</div>
               <div>Flagged: {flaggedCount}</div>
+              {attempt.mode === "mock" ? (
+                <>
+                  <div>Scored questions: {scoredCount}</div>
+                  <div>Pretest questions: {attempt.questions.length - scoredCount}</div>
+                </>
+              ) : null}
               <div>Current score: {attempt.mode === "mock" ? "Hidden until submit" : `${score.percent}%`}</div>
             </div>
           </Card>
         </aside>
       </div>
+
+      <Dialog
+        open={showSubmitConfirm}
+        onClose={() => setShowSubmitConfirm(false)}
+        title="Submit this exam?"
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setShowSubmitConfirm(false)}>
+              Cancel
+            </Button>
+            <Button variant="danger" onClick={finish}>
+              Submit exam
+            </Button>
+          </>
+        }
+      >
+        <p>
+          You have <strong>{unansweredCount} unanswered</strong> and{" "}
+          <strong>{flaggedCount} flagged</strong> question{flaggedCount !== 1 ? "s" : ""}. Once submitted, you cannot
+          change your answers.
+        </p>
+      </Dialog>
     </>
   );
 }

@@ -2,13 +2,14 @@ import { useState } from "react";
 import { useAppState } from "../services/storage";
 import { downloadText } from "../utils/format";
 import { PageHeader } from "../components/Layout";
-import { Button, Card, FieldLabel, TextArea } from "../components/ui";
+import { Button, Card, Dialog, FieldLabel, TextArea } from "../components/ui";
 
 export function Settings() {
   const { state, actions } = useAppState();
   const [questionImport, setQuestionImport] = useState("");
   const [progressImport, setProgressImport] = useState("");
   const [message, setMessage] = useState("");
+  const [showAnalyticsConfirm, setShowAnalyticsConfirm] = useState(false);
 
   const runQuestionImport = () => {
     const report = actions.importQuestions(questionImport);
@@ -108,6 +109,47 @@ export function Settings() {
           </div>
         </Card>
       </div>
+
+      <Card className="mt-6 p-5">
+        <h2 className="text-lg font-bold text-slate-950 dark:text-white">Reset analytics</h2>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+          Clears all exam history, scores, and exposure counts for a clean practice restart. Your bookmarks, notes, and
+          confidence ratings are preserved. This cannot be undone.
+        </p>
+        <div className="mt-4">
+          <Button variant="danger" onClick={() => setShowAnalyticsConfirm(true)}>
+            Reset analytics
+          </Button>
+        </div>
+      </Card>
+
+      <Dialog
+        open={showAnalyticsConfirm}
+        onClose={() => setShowAnalyticsConfirm(false)}
+        title="Reset analytics?"
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setShowAnalyticsConfirm(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="danger"
+              onClick={() => {
+                actions.resetAnalytics();
+                setShowAnalyticsConfirm(false);
+                setMessage("Analytics reset. All exam history and score counters have been cleared.");
+              }}
+            >
+              Reset analytics
+            </Button>
+          </>
+        }
+      >
+        <p>
+          This will erase all exam attempts, answer history, and per-question score counters. Your{" "}
+          <strong>bookmarks, notes, and confidence ratings</strong> will not be affected. This action cannot be undone.
+        </p>
+      </Dialog>
 
       {message || state.lastImportReport ? (
         <Card className="mt-6 p-5">
