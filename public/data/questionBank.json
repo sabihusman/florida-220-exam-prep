@@ -9032,17 +9032,17 @@
       "C": "Collision Coverage",
       "D": "Drive Other Cars Endorsement"
     },
-    "correctAnswer": "C",
-    "correctAnswerExplanation": "Collision Coverage is correct because physical damage coverage for upset of the covered auto or collision with another object.",
+    "correctAnswer": "A",
+    "correctAnswerExplanation": "Other Than Collision (OTC) is correct. The Florida 2-20 study material explicitly lists colliding with animals — birds, deer, cows — as a covered Other Than Collision loss. OTC covers noncollision physical damage events including theft, hail, flood, and animal strikes.",
     "wrongAnswerExplanations": {
-      "A": "Other Than Collision is not the best answer here. It refers to auto physical damage coverage for covered losses other than collision, such as theft, hail, or certain listed noncollision causes, which does not match the scenario being tested.",
-      "B": "Non-Owned Auto Payment Order is not the best answer here. It refers to for a non-owned auto, the vehicle owner's policy is primary and the operator's policy is excess, which does not match the scenario being tested.",
-      "C": "Collision Coverage is correct because physical damage coverage for upset of the covered auto or collision with another object.",
-      "D": "Drive Other Cars Endorsement is not the best answer here. It refers to an endorsement often used to extend personal auto-type coverage for named individuals who do not own a private passenger auto, which does not match the scenario being tested."
+      "A": "Other Than Collision is correct. The study material lists animal strikes (birds, deer, cows) as OTC-covered events — not collision.",
+      "B": "Non-Owned Auto Payment Order is not applicable here. It governs which policy pays first when a non-owned vehicle is involved, not the type of physical damage coverage triggered.",
+      "C": "Collision Coverage is the common trap answer. Collision applies to upset of the covered vehicle or impact with another object or vehicle — not animal strikes. Hitting an animal is specifically listed under Other Than Collision.",
+      "D": "Drive Other Cars Endorsement extends coverage to an individual who does not own a private passenger auto. It does not determine which physical damage coverage type applies to an animal strike."
     },
-    "keyConcept": "Collision applies to collision with another object or upset.",
-    "commonTrap": "Treating all animal impacts as other-than-collision without checking the policy language being tested.",
-    "studyTip": "In many PAP questions, collision with an animal can be tested as other-than-collision; read the exact scenario and policy wording used by the course.",
+    "keyConcept": "Animal strikes are covered under Other Than Collision, not Collision Coverage.",
+    "commonTrap": "Assuming that any physical impact falls under Collision. The PAP and study material explicitly categorize animal strikes under OTC.",
+    "studyTip": "Memorize the OTC list: theft, hail, flood, fire, glass breakage, falling objects, and colliding with a bird or animal. Collision = hitting another vehicle or object, or vehicle rollover.",
     "tags": [
       "collision-coverage"
     ],
@@ -9050,8 +9050,8 @@
       "Basic Data pp. 57-60"
     ],
     "createdAt": "2026-05-30T00:00:00.000Z",
-    "updatedAt": "2026-05-30T00:00:00.000Z",
-    "version": 1
+    "updatedAt": "2026-05-30T12:00:00.000Z",
+    "version": 2
   },
   {
     "id": "f220-cas-prov-009",
