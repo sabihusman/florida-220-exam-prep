@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vercel/
+*.local
+*.tsbuildinfo
+qa-screenshots/
+question-bank-runtime-check.json

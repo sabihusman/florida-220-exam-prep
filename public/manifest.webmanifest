@@ -1,0 +1,17 @@
+{
+  "name": "Florida 2-20 Exam Prep",
+  "short_name": "2-20 Prep",
+  "description": "Mock exams, section practice, rationales, and analytics for Florida 2-20 General Lines study.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
