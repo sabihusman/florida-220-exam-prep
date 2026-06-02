@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useAppState } from "../services/storage";
+import { useAuth } from "../services/auth";
 import { Button } from "./ui";
 
 interface LayoutProps {
@@ -19,6 +20,7 @@ const navItems = [
 
 export function Layout({ route, navigate, children }: LayoutProps) {
   const { state, actions } = useAppState();
+  const { user, logout } = useAuth();
   const activeRoot = route.split("?")[0].split("/")[0] || "dashboard";
 
   return (
@@ -30,13 +32,23 @@ export function Layout({ route, navigate, children }: LayoutProps) {
               <div className="text-base font-bold tracking-normal text-slate-950 dark:text-white">Florida 2-20 Prep</div>
               <div className="text-xs text-slate-500 dark:text-slate-400">General Lines exam simulator</div>
             </button>
-            <Button
-              variant="secondary"
-              className="px-3"
-              onClick={() => actions.setTheme(state.theme === "dark" ? "light" : "dark")}
-            >
-              {state.theme === "dark" ? "Light" : "Dark"}
-            </Button>
+            <div className="flex items-center gap-2">
+              {user ? (
+                <span className="hidden text-sm text-slate-500 dark:text-slate-400 sm:inline">
+                  {user}
+                </span>
+              ) : null}
+              <Button
+                variant="secondary"
+                className="px-3"
+                onClick={() => actions.setTheme(state.theme === "dark" ? "light" : "dark")}
+              >
+                {state.theme === "dark" ? "Light" : "Dark"}
+              </Button>
+              <Button variant="secondary" className="px-3" onClick={logout}>
+                Sign out
+              </Button>
+            </div>
           </div>
           <nav className="scrollbar-none flex gap-2 overflow-x-auto pb-1">
             {navItems.map(([id, label]) => (
