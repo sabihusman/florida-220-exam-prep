@@ -1,4 +1,4 @@
-const CACHE_NAME = "florida-220-exam-prep-v2";
+const CACHE_NAME = "florida-220-exam-prep-v3";
 const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/pwa-icon.svg", "/data/questionBank.json"];
 
 self.addEventListener("install", (event) => {
