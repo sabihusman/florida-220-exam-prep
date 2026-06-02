@@ -20,7 +20,7 @@ export interface AppUser {
 const CHANGEME_HASH = "057ba03d6c44104863dc7361fe4578965d1887360f90a0895882e58a6248fc86";
 
 export const USERS: AppUser[] = [
-  { username: "admin", passwordHash: "1caeceb22fc0a1379fc5ceac0f397e7eeb4f9dbac33aa5b1aa31d8131904b940" },
-  { username: "Austin", passwordHash: "a6ddf2899aca96d4d98885bc638d95751c9593b39b03531195287f9d7a59f0b6" }
+  { username: "admin", passwordHash: "9ddaddd66a40c97b238b58500be98528e002b4a5c151c24e5dbecc86f25344d4" },
+  { username: "Austin", passwordHash: "4cf454d8b7ffe88b552eba60977c600d76fdbecadd6d88198dde5caebd2c089a" }
 ];
 
